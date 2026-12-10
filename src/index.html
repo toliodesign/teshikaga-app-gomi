@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>弟子屈町ごみ収集 次はいつ？</title>
+<meta name="claude:search" content="弟子屈町のごみ収集日を調べるページ。地区を選ぶと、燃やせるごみ・資源ごみ・燃やせないごみ・危険有害ごみ・スプレー缶類などの次の収集日が、明日や何日後といっしょに大きく出ます。選んだ地区は次回開いたときも自動で選ばれます。令和8年度の年間スケジュールをもとにした、オレンジ色のスマホ向け表示です。ごみカレンダーのようなものです。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&text=%E6%AC%A1%E3%81%AF%E3%81%84%E3%81%A4%EF%BC%9F&display=swap">
+<style>
+:root{--bg:#fd915e;--card:#fff;--ink:#111;--sub:#d9d9d9;--subink:#8a8a8a;--pink:#e0238f;--green:#00bf63;--blue:#1593cc;--lime:#c5f26b;--red:#f33;--yel:#fff04d;--ft:#3a1a0a;--hot:#e60012;--w:116px;
+box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#7a3a1c;--card:#2b2b2b;--ink:#f4f4f4;--sub:#444;--subink:#aaa;--ft:#fff;--hot:#ff7a7a}}
+:root[data-theme="dark"]{--bg:#7a3a1c;--card:#2b2b2b;--ink:#f4f4f4;--sub:#444;--subink:#aaa;--ft:#fff;--hot:#ff7a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:460px;min-height:100dvh;padding:10px 0 8px 12px;display:flex;flex-direction:column}#out{flex:1 0 auto;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding-right:12px}
+h1{margin:0;font-size:36px;line-height:1.08;font-weight:900;color:#ffd84a;paint-order:stroke fill;-webkit-text-stroke:6px #000;text-shadow:3px 3px 0 #fff;letter-spacing:-1px}
+.lk{flex:1;min-width:0;align-self:center;display:block;background:#fff;color:#111;border:3px solid #3a1a0a;border-radius:14px;padding:8px 3px;text-align:center;text-decoration:none;font-weight:700;font-size:11px;line-height:1.4}.lk b{display:block;font-size:11px;white-space:nowrap}.lk:active{opacity:.6}.bubble{flex:none;background:#fff;color:#111;border:4px solid #c0603a;border-radius:50%;width:92px;height:84px;display:flex;align-items:center;justify-content:center;font-family:"Mochiy Pop One","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;font-weight:400;font-size:25px;text-align:center;line-height:1.15}
+select{display:block;width:calc(100% - 12px);margin:10px 0 0;font-size:18px;font-weight:700;padding:9px 12px;border-radius:14px;border:3px solid #fff;background:var(--card);color:var(--ink)}
+.row{display:flex;margin-top:8px;border-radius:32px 0 0 32px;overflow:hidden;background:var(--card);min-height:112px;flex:1 0 auto}
+.pink{background:var(--pink)}.blue{background:var(--blue)}
+.tag{flex:none;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 8px 6px 12px}
+.tag .vt1{writing-mode:vertical-rl;font-size:24px;letter-spacing:2px}
+.tag .pill{writing-mode:vertical-rl;background:#fff;color:#111;border-radius:12px;padding:9px 5px;font-size:18px}
+.tag .num{width:34px;height:34px;border:3px solid #fff;border-radius:50%;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;margin:0 0 6px}
+.tag .col{display:flex;flex-direction:column;align-items:center}
+.items{flex:1;padding:6px 6px;display:flex;flex-direction:column;gap:4px;justify-content:center;background:var(--blue);min-width:0}
+.items span{border-radius:10px;padding:3px 6px;font-size:15px;line-height:1.3;word-break:keep-all;font-weight:700;color:#111;background:var(--lime);align-self:flex-start}
+.items .y{background:var(--yel);font-size:15px;white-space:nowrap}.items .r{background:var(--red);color:#fff;font-size:15px;white-space:nowrap}
+.dates{display:flex;flex:none}
+.row.b .dates{flex:1}.row.b .d:last-child{flex:none;width:var(--w);min-width:0}.row.r .dates{flex:none;width:var(--w)}
+.d{flex:1;padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--card);color:var(--ink);min-width:84px}
+.d b{font-size:54px;line-height:1;font-weight:900}
+.d i{font-style:normal;font-weight:900;font-size:18px}
+.d .wd{font-weight:900;font-size:15px;padding:2px 10px;border-radius:8px}
+.d.n2{background:var(--sub);color:var(--subink)}
+.d.n2 .wd{background:#fff;color:#111}
+.d i.red{color:var(--hot)}.vt.plain{text-decoration:none;cursor:default}.d .nx{font-weight:900;font-size:17px}
+.d .mo{font-size:14px;font-weight:700}
+.r1,.r2{} .row.r .d{min-width:0}
+.vt{border:0;font-family:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;writing-mode:vertical-rl;font-weight:900;font-size:14px;padding:6px 8px 6px 0;display:flex;align-items:center;background:var(--card);color:var(--ink);text-orientation:upright;letter-spacing:1px}
+.msg{padding:12px;font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}.ov.on{display:flex}.box{background:var(--card);color:var(--ink);border-radius:20px;width:100%;max-width:380px;padding:16px;max-height:80dvh;overflow:auto}.box h2{margin:0;font-size:17px}.box .nav{display:flex;align-items:center;justify-content:space-between;margin:12px 0;font-weight:900;font-size:19px}.box button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:10px;padding:6px 14px}.box button:disabled{opacity:.3}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:8px 10px;border-radius:10px;background:var(--sub);font-weight:700;font-size:17px}.chips .past{opacity:.45}.chips .nx2{background:var(--blue);color:#fff}.box .cl{width:100%;margin-top:14px}.box .nt{font-size:13px;margin:10px 0 0;color:var(--subink)}footer{margin-top:8px;padding-right:12px;color:var(--ft);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}footer img{width:20px;height:20px}footer span{margin-left:8px}.note{margin:16px 12px 0 2px;color:#fff;font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<div class="head"><h1>弟子屈町<br>ごみ収集</h1><div class="bubble">次は<br>いつ？</div><a class="lk" href="https://www.town.teshikaga.hokkaido.jp/kurashi/soshikiichiran/kankyoseikatsuka/1/1/502.html" target="_blank" rel="noopener noreferrer">弟子屈町<b>ごみ・リサイクル</b>のページ ›</a></div>
+<select id="area" aria-label="地区"><option value="">地区を選ぶ</option></select>
+<div id="out"></div>
+<footer>制作：<img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZDbSAAAbdElEQVR42u1dd3gUVdf/3ZnZku1pFooiEAgtNFFKqAqKYAFFsCEW7AV87YqIYMHyqh9ieVVEqUGw4kuRDiKdkBBAiIg0/SS72V5n5n5/7M5+SXZSNmSTTZjzPPvkeWDLnfu7p597DqGUQqGmS4yyBQrACikAK6QArJACsEIKwAopACukAKwArFBTIa4pP9zxY8eo0+GAx+OG3+9HMBgEKIVao4FGo4XeoIfJbMbFrS4hCsBJTIX78unBoiIcLNqPo8XFOH3qJGxWK9wuNwJ+H0I8DyqKEKkIUIBhGBCGgYrjoNFqoTcYaFp6Opo1b4FL2rRBh46d0KFzZ3Tt3qPRA08aYyy6+Lff6C+bN+GXzRuxf98+nD51Cl6PB5RSsCwLTqUCx3FgWTYMJgnjJP2VnplSClEUIQgCBJ5HiOch8DxAAJ1OjwubNUPnnK7ok9sf/QYMRHbHjkQBOEH05x9H6Yrly7H6vz+hMH8v7HY7GJaBVqOFWqMBwzAAIQCloJFXWTAr3YAy4BNCIt8BiKKAYDCIgN8PQRBgMpvRqUsXDBs+AsOvvQ5tsrKIAnAd0PqfV9NF8+dh07q1KCkpgVqthk6nA8txQIQDE/UMhJDowRF4Hj6vF4FgEGlpacgdOBDjbh+PYdeMIArAtaBvluTROf/5GHt27IAgCDAYjVCpVBBFEaIoNozLwTBgGAahUAgetxsgBN169MSEiRMx7vbxRAG4BrT8++/o7HffwZ6dO8GpOOgNRhAgbk6tqHelvxJVFOHx7QMBy4Y9TI/bjWAwiJxu3fHwpMkYdfNYogAsQ/v27KFvTJ+GdT+vhorjoDcYokZQTcAkhIAw4U2nEcOJ53kIggBRECCW0cuEEDCEgGHZsFHGsmA5rtzny+rxmnC12+1GMBhA/0FD8OyUqejVuzdRAI7Qay+/RD/9cDb8Ph9MZnONgI3qRwB8KAR/IIBgIAAA0Gg0MBiNMFssMFssMJnM0KakQKvVAgACgQD8Ph+cTgccdjscdjtcLhcCfj8AQK1WQ6PVQqVSATWUHmFrnYHT6YBKpcKEiffhlTfeJOc0wLu2b6fPPvE48nfvhiUtDSzDQBCEKj/DsmwUJK/XC4AiPT0DbbLaoUvXruiUk4O2We3QrHkLpKWnQ28wxIjnsmLa6/HAZrPi9KlT+P3IYRQVFGB/wT4cOXwY1jNnQCmFTqeDJnI4arI+URRRarOhY5cueP2dd9FvwEByzgH88az36evTXobA8zAYjeB5vlpuFUURbpcLgiigZcuL0Sc3F0OGDsOll/fGRa1aVfp5OXEbdYsqoZMnTmDX9m3YsHYNftm0EcePHQNhGBgMBrAcB1EQquRqjlPB7XaBAHjiuecx+elnyTkD8EN3T6BLFs6HJTUNLMtWyRUsx4EPheByOqHT69G3/wCMvnkshgwdirT0jHLvFQQBoBSQdDIhCGNIqgdf+ktIVEpIZC8txcZ1a7AsLw9bNm6Ay+WEyWQGp1KFAyNViG1KKWxWK64bfSO+WJRHmjTAJ48fpxPH34ad27YhIzMTQhVcIIk6h90OS2oqRt4wCuPvuRfdevQsD2gFfVxXFA5t0nJqAQCKCgswb87n+Hbp17BZS2A2W6o9pJxKBWtJCTrn5OCzeQvrNUhSbwAXFRbQO8fejFMnjsOSmopQKFS5OGZZuBwOqNQqjBozFg89PgntsjuU2/iyIchEk2T0lT1IR4uP4JMPZmHJwgXw+Xwwm81VGmOcSgWnw4HMzEzMWZSHnr0uI00G4N07ttPxN98Eh8MBg8FQqb5lWRahiDgeOGQInnnpZfS6vHeUWxPBqfGSBKLE1fv27sHMV6ZhzaqV0BsMUKvVlXIzx3Hwer3QarSYsygPuQMTb3wlHODdO3bQW2+8AT6vFyk6XaU6i+M4OBwOmM1mPP3CFNz9wINJBWx1QC/48gu8Pu1llJz5BxZLapWHOBAIgBCCeV8vQ+7AQaTRAnxw/35608jhcLlcSElJkT3ZEnjWkhLkDhqEt96fhaz22VHjJ9mAlQNaMqiO/XEUz0x6HGtXrURaenqlwRIJZJVKhbzvl6NHr14JAzlhu3fq5Ek6fmxYLFcGrmRlltpsePDxSVi6fAWy2meD5/mk5NqqIlkCz6PVJa2x+Lsf8MSzz8HpcEAURdlnEAQBGo0GgUAAE8bdjKPFxbTRcfA1gwfQPbt2wWKxyIorKWjP8yG89va7uOPuexoN11bFzQQAYRgsXbwITz36MGgksiZ3wDmOg9PpRPvsDli/fSdpNBz8yMR76I5ff0VqqrwuYlkWwUAALMtizsI83HH3PdH3NVZwo2snBDzP46Zxt2Desm+QkpICn88X41sDAM/zMJnN2F+4D3fdMpY2CoA///hDuuirL5GReZ6sK8SwLAJ+PzQpWsxf+g2GXj0cPM+D47i43R5aJrlf01fCrVZCwHEceJ5H7oBBWPjt9zAYjZWDHAohPSMT3y9bivfemlnnC6xTEb1v71563dAhUKlUIITEbKgklhmGwYJl36F3v35RcJsiSc+2d/cu3DLqevh9PqjVatlECsMw8Hg8WPrTCvTpl0uSEuBh/fvSosICGAzGGJ0jAe73+zF38RJcedXVZwUuz/NhYyw+9oJara63AElZkLdu3oRbR98QrROTO/w+nxetWrfB5l17kw/gt16bQd+Y9jIyzz8fvIxoZlkWNpsN787+CLffdXetwZU+9+nsDzDr3+8gLT0NfDUZHgICQeBhMJqw+Lsfoi5MfQEtrfnbr5fggbvGw2y2yHIxp1LhzD//4JHJT2Da6zPrZHF1IhsPHSiiH773LlLT0sCHeFlrseTMGTz4+KSzArcs2e12HDt6DG63q8pMlCQ9JIOmunRfIiisk0MYNeZmHD50CG+9Oh0ZmZkx6+ZDIaSlpWHOxx/h+htvoj0uPXv/uE6MrFenToHP640YETSGc50OB/r2H4CXZrwGQRBkjY3abJomRQ2NRhPXqz7Fc/l94CAIAp5+cQquvPpq2EtLwbKcrC4WBAEzXnoxOazoNatW0tUrVsBsscjqXT4UgsFoxLsffhw1vupikyml5UprksWKrkqKSK93PvgQGZmZCAYDMXshlehuXr8e3y9bShsc4PfenAmOZSG3dyzLwuFw4Lmp09AmKwuCIDRqP7cu/GSB59G8RUtMfe11uN0uMAwrGzDRarV4/+23GpaD//vjD3THtl9hMJogioKsaO4/aDDuvHfiOQ9udF+4sKgec8ttGDZ8BBz20hiVJYoi9AYDCvP3YsnCBbTBAP509gfgOBaUxlqEIqVgORZTZrwazt0CDab/ko2kfZgyfUY4wyZj+ImiCI1Wg88//rBhOPjXLZvp9l+3wmAwxpj8LMfBUVqK0WPGoselvcLcWweGVZMS1YKA7I6dcMv4O+Gw22O8ClEUodcbkL9nD9asXEHrHeAFc+eCD4VAiEy2hOdhNJnw6JNP1au/2di4mFKKhydNRkZmJkLBoOw+EQDz535Rvxz891+n6bo1q2EwGmV0Lwenw4FrR41G26x2labMFC4OV4k2b9ESN467BU6nM0YXS1d2ftm0EX8c/Z3WG8Arly/HP//7N9RqdYzrIYoCtCkpuPu+B6C0SawZF0+49z6YzGbZgA3HcSi12bD8u2/rj4NX/PgDVKrYoDnDsnC7XeiT2x853buXK2lRSJ6LKaVo264dBg65Am6XS9ai1mi1WPXfn+oH4BN//knz9+yGTqeLAZhEc6HjootTqJqATSRYM+aWW2UlniiKSElJwYHCQvx28CBNOMBbN2+CzWoFF7m3UxbcYCCA5i1a4ophV0d9YYWqAYBlQQjBgMFD0KpNG/j9/hhjK1z54cDmDesTz8FbNm0ML0Am3eX1eNCnXy7S0tOjdcQKVa+HBUGA3mDAgEGD4fV6YlxKSik4NpxyTDjABXv3QJuijRUnhEAURQwZOiwaJ1YoDlFNKQYPHQqGMDHMI4UuiwoKEgvw4UMH6cnjx6FWa2L0Kx8KITUtDZf16Vvurq5CNTO2CCG49LLLkXn++QiFQuWkH6UUKrUaf/11Gvm7d9OEAXywqAgud6ylxzAM/H4/2mRloeXFF0f/LUlZpVa1XInMWEnu0nnnX4B22dnw+3wx6o1lWfi8XhzYX5g4Dj504ABEIVa3EoZBKBhEpy450TBc0uq8CLdIXJOIV21I2rOcbt0RjNStyTLZgaK4vjeusorfi4+AZdnYu7YRPdGpS05UpCQrCYIQbeQSDxg1fa8Umo1Xgknf3qlLTpijK7pLlILjOBwtLk4cwKdOnACnUslEr0So1Wq0bdc+rs2oTwNGEnFjrxsBluVAUfeHkGVYOJwOjLju+rirVySbpU1WFlK0WogVpSCl4FQq/HXqVOIAtpacAcdx5QAua+Y3b9kiKQEuexCLjxwBaiFhKCiqOxMsx6G01I7uPS+tlR4GgAubNYfRZIbP5y0nLaVDarNZEwPwX6dOUZdMQFwSe5bUVKRHbtwns/+bkpIS784jFArh4zlzkdW+PUSRgmEqltmIYFkGG9auxWMPPxL/b5Sh1LQ0WFJT4XLF7jXLsvC43ThaXExbt21L6hRgl8sFv98fU9MrcbDZbIHBaEx6lyTe8CkhBKIgoHXbtmjdNqvK9x45fBihanp3VMfBWq0WFosFx/44Wu7ygHRnKxAIwOlw1L0V7fGEG37JcacoiDAYjdET1xQjWH6fD6Ioguf5qJEmvUKhEERRRDAQwNk8uRQcMpojJVAVvZVIrN/tdtW9iA74/VHLs9wJJQQiFaBN0UYX2RSDHCRyTVTOx6d11FKCRqxpnU4PUaQxh4UQAioI8Ef6edUpBweDQdnwI4k8oEajjS5SobO0xquwvGmcaqYOWU2BNhmpxgCr1WpZ0UsjoiMQaSOo5I/qJhhTVUAkniBKjXWwRquVvRUHSsEQFn6fv5zD3hQ3XYgYWLTCM0oN2M62wEFiDq/HA4aJjWZRSsGwbFxuWI0B1usNsjVYAMCwDNwuZzRy0xQrKc0WC1iOA1tJgAMADAbjWSkqiTlcTmf4xkOFvaaUgo104q1zgI0mE7RabfSmesUIi8PhhNvlgtliaQQGTDwxaEClVuO7pV+jWfMWsodXqhzdv28fdNra3T+Wvtfv98Fut8fE/Ekk367RaGAymese4AubNSNGk4m63W7ZCIvTYYfVWgKzxZK0HEwphb20NDx9JQ7bkRCC555+FtXlyFII4KeA0+mo9RpLbTbYS22y12sFUYDRZEJNo1hxAQwA6RmZOHH8ODQaTQwHu10unDpxAq3btE3KbJKUNB93x3hotVqpZ2nNrVGWBamG8wkBXC4nLuvTL+6Aj8QUf50+DZfTCY1WGxsx5AWkpafH9dxxAdyiZUvs2r4tZuEMwyAYDKL48GH0HzQ46QCWwqlarRZvvj8LGo2mflyUOAxOKooAw+D3I4fh8/uRoteX6wooXcVt1qx54gCWroDGzD+IPExRYUHcJ7chRHRGZmbi1Ail5aJe8UYR9hcUhL9DRjzwPI/WbdsmDuDsjp3AsLGuEo3kg/cX7IMoikldLstG5jQkm50g7Vlhfn50uoycC5XdqXNiAh0A0KFTJxiNphhHXKq+P1pcjOPHjkX/TaH49O///v03Dh86CG1KSgwTCYKAFJ0OHTsnEOCs9tmkxUUXIRgIhMs7y4oClQqlpTbs2LZVKZuNk6TOtbt2bMeZf/6BqkLVDCEEwWAQFzZrhm49epKEAQwAXbv3CFffV0h6hyNaDNauXq2UzdbSEFy3elV0rEBFYy3g96NzTk78hl68H8gdMFB2EaIoQqfXY9svW2AtKZEPayokK54lN3PzhvXhO19yzWwEHn37D0w8wH37D0B6RkZMszMamct7+uRJrF21Mqo3FKpGPEcqQDatX4c///gjxv8FIk1LTWb0HzQ48QC3uOgi0q3npeGAuNwdGpUKS/MWx+0HnrOiOVIo8PWihbJWPcMw8Hm96JyTg3bZ2SThAAPA8JHXIsSHwFQU04IAg8GAbVs2Y9+e3dEAg0KVG1eEEBz57RA2rlsLgzG2x6dUh3XVNSNrF2ypzYeuHjES519woWyNlnSNZc4nnyi3C2voHs399D9wOZ3RrFRF8ZyaloYR199QfwCff+GFZMjQYXC7XDFiWOrU9uN33+DIb4eivSgUiuVehmFw4vifWJa3GCazOca4koyv3IGD0Kp1a1JvAAPAbXdOiPHXKi7sf955W7ZvtEL/z70fvvcurCUlle4lANx+1921/p1aA9y7Xy65vF+/CBfHdoexpKbi26+XYNeO7dVOBjsXuZdlWRzYvx+L530Fc2rsXAuGYeBxu9GtZ09cMewqUu8AA8DEhx4BL/Dy/Z0IgSgKmD7lhSi4Ciej3D7MmPICfH4/WJl+lZJxdc8DD53Vb50VwMNHXksu79MPbpczxmUSBAEmkxm/bNyIuZ9+Ep5FqHAxBJ4Hy7LImz8PP6+U79IrDZzO6d4DY265lTQYwAAw+ZlnwylEuYcRBJgtFrzxyjQc+e238FhW8dwFWRRFsByHE8ePY9qLz4cbyVUyTyoQCGDSU0+f9W+eNcBDhg4jV40YGa0jigl8cBw8bjcmP3R/uHie1o2oJpExsEwNX9KshIYUy9KQy3898iBsVqtsEWO4vs2OgYOH4NpRo5Oj4/vzL78CvU4fFjWVNLjetvUXTHv+uTozuAKBABzeAFxOB1yO6l9OhwMul6vB7ACp4nTm9GlYu3oVLKmplXaZ5TgVXnxlRp38bp3MbGjfoQN55Ikn6KtTX5IdysHzPNLTM/Cf2bPQrkM27rxnIvhQKKbXVk05FwBat2mDoVcMltVhsZ8Jb7BU+lvfJM2oWLZ4Ed57cybSMzJlB5dwKhVK/vkHj/7rSXTr2bNOokR1Olbn6oG5tDA/XzbkJgHj9XrxxcI8DLvmmiY9M6kiuFs2bsBtN44Cx3GVjNVh4fN60LptFjbu3J2cc5MK9+XTa68cEp1iJjcbSPL35n29DP0GDKw1yJJOq+lOSFdsGmJm0t5dOzHuhusQCAQqHYxFCIHP68U3K1bhsj5962yRdWp1dOnajUx99TWU2myyE0XC+oWDKIq4c+wYbNm4MTpypjaimmGYcDamBq/6nBheFtw9O3fitptGw+/zQaPRVDovyWotwTNTptYpuHXOwRI9fv9EuuDLucg8T35+oTQ/l2EYfDRnLq4aMRICz0f7Njb2IIYgCOA4DpvWrcXE8bfD7/NBW8mIXU6lgvXMGVw3+kZ8vmBRnT98wsbLjhgyiO7eub3SadgMw4APhRAMhTDjrbcx4d77olzeqMfLRtRA3oL5ePrxR0EIqWa8rAPZHTth3a87Gs94WQD4bP4CXNzqErjdLtk0mCiK4FQqaLVaPP3Yo3jhyScQCgbL6enGZkxJxtP0KS/gsfvvBcdxUKvVsuCyLAuv14PzzjsfcxYsTti6Ejri/dCBA/SmkcPhrGIKeHTEu7UEfXL74633ZyG7Y6eIESXKzhVKVq49+nsxnnn8Maxf83O1I979fj80Gg2W/PhT3JWSScHBAJDdsSOZv/Qb6PT6cN8nGU6WdFZGRiZ2b9+O64ddiU8//CDqOkid6ZIRWGkWFCEEX33+Ga69YjA2b9yAjMzMaClsZeCqVCp8mbc0oeAmnIMlyt+9m94xZjRKbTYYjMZKRTDLsuB5Hk6HA7kDB+HZl6bi8r79opGg2rQITASwZUcV7Nm1EzOnT8O6n1fDaDBCVYlIlnSux+OBTqfD3MVL0Ce3f8ItSlJfobuDRUV0wtgx+PPYH0hNS5O1riWRLU1N4zgON9w0Bg9Nmozsjp2iHC8ZYvVlcUu/WfaAHfntED6ZNQtL8xYh4PfDZLFEKyRlwVWp4LTbcd4FF2DuoiV1FqlKGoAB4PTJk3Ti+NuwfetWZGRmQqhiQ1iWhSiKcNjtMJnNGHn9DRh/z73o0euyGG5KBGeXFbFlkygF+Xsxb87n+H7ZUthLS2G2WKrssEsIActxsJ45g67du+PTeQtxSZs29eYLkoYIvj8y8R66eN5XsKSmVpt8kP7f6XAgRadDn365GH3zWAwZdhUyMjPLvVfqlYEKrX0r5XQabkkaNYYin62YFbNZrdiw9md8k5eHXzZvgsfthtFkAqdSlbviGWPgsCyoKMJmtWLUmDH4bP6ienfySUNlVz6d/QF9bdpLCAZDMBqN4SneVaxF4mi32wWBF9C8ZUv07tsPQ4YOQ6/efdCqdetqw5oVOasqEX/82DHs2rEd635ejV+3bMbJ48fBMAz0BgNYNpzXrmrvOE4Vni5KCJ584UU89q+nGiSCQxqyjGbvrp302cmTsHvnjhpxs8QVBEAwGIDX4wWlFKlpaWjTNgudu3ZFpy45yGrfHs2at0BaejoMRmOl4lsURXjcbthsVpw+eRLFhw+jqLAA+wv24fcjR2C1lgAg0Ol00Uvj1a1POoilNhu6dO2G1//9Lnr3y22w8BxJhjqpma9Mo5/MngWvxxPt8VGda1RW7/I8j4Dfj0AwCFAKtVoNvcEIs8UMs8UCo9GEFJ0umtQQeB4+nw8upxMOhx0Oux1utxvBQAAggFqtgVajiaYzK3N5KkbmCCFwOhxQazS4+/4HMPXV1xs87kqSpRCucF8+nTn9FaxZuQIsx4ZbEtWw91S5dvqEgEZ8VKm3lSCK4QFUkXv0BASEIWCZcKUHy3FgWTZ8I5IClIo1nr8gJTw8bjdCwSAGXnEFnpkyFT17XZYUQXWSbJWOK5b/SGf/+x3s3LENLMvBYDBEWwjFs9aKBlZM24kyTWTK/q3pd0vSwx0BtlvPS/HwpMm4/sabkipbQpK1lPWHb5bRzz/+CDu3b4PA89AbDNFcqihZvPVMTCTtGAqFIuPZGfS4tBcmTLz/rKsfzzmAJdq0bi1dNH8eNq5dE739nqLThfVjRIQn6hminEoIBJ6H1+tFMBhEekYGBgwajHF3jD+ronQF4DJ04s8/6cqflmPVT8tRkL8XpTYbGIaBRquFWq0O69BIFUlZ/Vnd85UV4ZIOlw5OMBCAP9In22yxoEu3bhg2/BoMH3ldre8KKQDXgI4WF9OtWzZh66ZNKNiXj1MnTsDjdkOkIjiWA8eFX0ykVLYqN4lSEYIQ7uTOh0LRmLdOr0ez5i3QpWtX9O0/AH37D0BW+/aNrhqBNIXrJAf2F9JDB4pwsKgIvx85gtOnTsJaYoXb5YTf74+23I/q7YjoValU0Gi1MBgMSEvPQPMWzdG6bRayO3ZEh06d0Tmna6O//0qa8n2hkydOUKfDDq/HC5/PG3W5GIaBNiUFer0eJpMZLS66qMleZCbKhbCmTUoTDQVghRSAFVIAVkgBWCEFYIUUgBVSAFYAVqjJ0P8BEHm3KoI5DZQAAAAASUVORK5CYII=">tolio design<span>更新日：<time id="upd">-</time></span></footer>
+</main>
+<div class="ov" id="ov"><div class="box" id="box"></div></div>
+<script>
+var A=[],Y=null,CL={};
+var W="日月火水木金土",END=null;
+var sel=document.getElementById("area"),out=document.getElementById("out");
+function fill(){A.forEach(function(a,i){var o=document.createElement("option");o.value=i;o.textContent=a[0];sel.appendChild(o)})}
+function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function closed(d){return !!CL[ymd(d)]}
+function nexts(a,kind){var r=[],d=today();
+ for(;d<=END&&r.length<2;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)){
+  if(closed(d))continue;var w=d.getDay(),t3=Math.ceil(d.getDate()/7)==3,ok;
+  if(kind=="b")ok=a[1].indexOf(w)>=0;else if(kind=="r1")ok=w==a[3]&&!t3;else ok=w==a[3]&&t3;
+  if(ok)r.push(d)}
+ return r}
+function lab(d){var n=Math.round((d-today())/864e5);return n==0?"今日":n==1?"明日":n+"日後"}
+function hot(d){return Math.round((d-today())/864e5)<=1?"red":""}
+function mo(d){return d.getMonth()!=today().getMonth()?'<span class="mo">'+(d.getMonth()+1)+'月</span>':''}
+function none(c){return '<div class="d '+c+'"><div class="msg">予定なし</div></div>'}
+function cb(d,c){return d?'<div class="d '+c+'"><span class="wd">'+W[d.getDay()]+'曜日</span>'+mo(d)+'<b>'+d.getDate()+'</b><i class="'+hot(d)+'">'+lab(d)+'</i></div>':none(c)}
+function cr(d){return d?'<div class="d"><span class="nx">次回</span>'+mo(d)+'<b>'+d.getDate()+'</b><i class="'+hot(d)+'">'+lab(d)+'</i></div>':none("")}
+function render(){
+ var v=sel.value;if(v===""){out.innerHTML="";return}
+ var a=A[+v],b=nexts(a,"b"),r1=nexts(a,"r1"),r2=nexts(a,"r2"),wd=W[a[3]]+"曜日";
+ out.innerHTML=
+ '<div class="row b"><div class="tag pink"><span class="vt1">燃やせる</span><span class="pill">'+a[2]+'</span></div><div class="dates">'+cb(b[1],"n2")+cb(b[0],"")+'</div></div>'+
+ '<div class="row r"><div class="tag blue"><div class="col"><span class="num">1</span></div></div><div class="items"><span>缶／<wbr>ビン／<wbr>ペットボトル／<wbr>プラスチック／<wbr>新聞紙／<wbr>紙パック／<wbr>雑紙類／<wbr>衣類</span><span class="y">燃やせない</span><span class="r">危険／有害</span></div><div class="dates">'+cr(r1[0])+'<button class="vt" data-k="r1" aria-label="収集日の一覧">第3以外の'+wd+'</button></div></div>'+
+ '<div class="row r"><div class="tag blue"><div class="col"><span class="num">2</span></div></div><div class="items"><span>白発泡スチロール／<wbr>白トレー／<wbr>ダンボール</span><span class="r">スプレー缶類</span></div><div class="dates">'+cr(r2[0])+'<div class="vt plain">第3'+wd+'</div></div></div>'+
+ (b.length==0&&r1.length==0?'<p class="note">令和8年度のスケジュールは3月末までです。次の年度の予定が出たら更新が必要です。</p>':'');
+}
+var pk,py,pm;
+function pop(){
+ var a=A[+sel.value],ds=[],cl=[],t0=today(),n=nexts(a,pk)[0],last=new Date(py,pm,0).getDate();
+ for(var d=1;d<=last;d++){var x=new Date(py,pm-1,d);if(x.getDay()!=a[3])continue;var t3=Math.ceil(d/7)==3;if(pk=="r1"?t3:!t3)continue;
+  if(closed(x))cl.push(pm+"月"+d+"日（"+W[x.getDay()]+"）");else ds.push(x)}
+ var sp=Y.start.split("-"),ep=Y.end.split("-"),first=py*12+pm<=(+sp[0])*12+(+sp[1]),lastm=py*12+pm>=(+ep[0])*12+(+ep[1]);
+ document.getElementById("box").innerHTML='<h2>'+(pk=="r1"?"第3以外の":"第3")+W[a[3]]+'曜日の収集日</h2><div class="nav"><button id="pv"'+(first?" disabled":"")+'>◀</button><span>'+py+'年'+pm+'月</span><button id="nx"'+(lastm?" disabled":"")+'>▶</button></div><div class="chips">'+
+  (ds.length?ds.map(function(x){var c=x<t0?"past":(n&&+x==+n?"nx2":"");return '<span class="'+c+'">'+x.getDate()+'日（'+W[x.getDay()]+'）</span>'}).join(""):'<span>この月はありません</span>')+'</div>'+
+  (cl.length?'<p class="nt">'+cl.join("、")+'は年末年始のため収集はお休みです。</p>':'')+'<p class="nt">青は次の収集日、うすい色は過ぎた日です。</p><button class="cl" id="cl">閉じる</button>';
+ document.getElementById("ov").className="ov on";
+ document.getElementById("pv").onclick=function(){pm--;if(pm<1){pm=12;py--}pop()};
+ document.getElementById("nx").onclick=function(){pm++;if(pm>12){pm=1;py++}pop()};
+ document.getElementById("cl").onclick=shut}
+function shut(){document.getElementById("ov").className="ov"}
+out.addEventListener("click",function(e){var b=e.target.closest(".vt");if(!b)return;pk=b.getAttribute("data-k");
+ var n=nexts(A[+sel.value],pk)[0]||today();py=n.getFullYear();pm=n.getMonth()+1;pop()});
+document.getElementById("ov").addEventListener("click",function(e){if(e.target===this)shut()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")shut()});
+function save(v){try{localStorage.setItem("gomiArea",A[+v][0])}catch(e){}}
+sel.addEventListener("change",function(){render();if(sel.value!=="")save(sel.value)});
+fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(D){
+ document.getElementById("upd").textContent=D.built;
+ var t=ymd(today());Y=D.years.filter(function(y){return y.start<=t&&t<=y.end})[0];
+ if(!Y){sel.disabled=true;var l=D.years[D.years.length-1];out.innerHTML='<p class="note">'+(t>l.end?'新年度のスケジュールは準備中です。右上のボタンから、町のページをご確認ください。':l.name+'のスケジュールは、まだ始まっていません。')+'</p>';return}
+ A=Y.areas;Y.closed.forEach(function(c){CL[c]=1});var p=Y.end.split("-");END=new Date(+p[0],+p[1]-1,+p[2]);
+ fill();var s=null;try{s=localStorage.getItem("gomiArea")}catch(e){}
+ for(var i=0;i<A.length;i++)if(A[i][0]===s){sel.value=i;render();break}
+}).catch(function(){out.innerHTML='<p class="note">データを読み込めませんでした。時間をおいて、もう一度開いてください。</p>'});
+</script>
+</body>
+</html>
