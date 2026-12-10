@@ -82,14 +82,14 @@ function td(d){return Math.round((d-today())/864e5)==0?" td":""}
 function idle(){document.getElementById("sw").classList.toggle("idle",sel.value==="")}
 function none(c){return '<div class="d '+c+'"><div class="msg">予定なし</div></div>'}
 function cb(d,c){return d?'<div class="d '+c+td(d)+'"><span class="wd">'+W[d.getDay()]+'曜日</span>'+mo(d)+'<b>'+d.getDate()+'</b><i class="'+hot(d)+'">'+lab(d)+'</i></div>':none(c)}
-function cr(d){return d?'<div class="d'+td(d)+'"><span class="nx">次回</span>'+mo(d)+'<b>'+d.getDate()+'</b><i class="'+hot(d)+'">'+lab(d)+'</i></div>':none("")}
+function cr(d){return d?'<div class="d'+td(d)+'">'+(td(d)?'':'<span class="nx">次回</span>')+mo(d)+'<b>'+d.getDate()+'</b><i class="'+hot(d)+'">'+lab(d)+'</i></div>':none("")}
 function render(){
  var v=sel.value;if(v===""){out.innerHTML="";return}
  var a=A[+v],b=nexts(a,"b"),r1=nexts(a,"r1"),r2=nexts(a,"r2"),wd=W[a[3]]+"曜日";
  out.innerHTML=
  '<div class="row b"><div class="tag pink"><span class="vt1">燃やせる</span><span class="pill">'+a[2]+'</span></div><div class="dates">'+cb(b[1],"n2")+cb(b[0],"")+'</div></div>'+
- '<div class="row r"><div class="tag blue"><div class="col"><span class="num">1</span></div></div><div class="items"><span>缶／<wbr>ビン／<wbr>ペットボトル／<wbr>プラスチック／<wbr>新聞紙／<wbr>紙パック／<wbr>雑紙類／<wbr>衣類</span><span class="y">燃やせない</span><span class="r">危険／有害</span></div><div class="dates">'+cr(r1[0])+'<button class="vt" data-k="r1" aria-label="収集日の一覧">第3以外の'+wd+'</button></div></div>'+
- '<div class="row r"><div class="tag blue"><div class="col"><span class="num">2</span></div></div><div class="items"><span>白発泡スチロール／<wbr>白トレー／<wbr>ダンボール</span><span class="r">スプレー缶類</span></div><div class="dates">'+cr(r2[0])+'<div class="vt plain">第3'+wd+'</div></div></div>'+
+ '<div class="row r"><div class="tag blue"><div class="col"><span class="num">1</span></div></div><div class="items"><span>資源<br>缶／<wbr>ビン／<wbr>ペットボトル／<wbr>プラスチック／<wbr>新聞紙／<wbr>紙パック／<wbr>雑紙類／<wbr>衣類</span><span class="y">燃やせない</span><span class="r">危険／有害</span></div><div class="dates">'+cr(r1[0])+'<button class="vt" data-k="r1" aria-label="収集日の一覧">第3以外の'+wd+'</button></div></div>'+
+ '<div class="row r"><div class="tag blue"><div class="col"><span class="num">2</span></div></div><div class="items"><span>資源<br>白発泡スチロール／<wbr>白トレー／<wbr>ダンボール</span><span class="r">スプレー缶類</span></div><div class="dates">'+cr(r2[0])+'<div class="vt plain">第3'+wd+'</div></div></div>'+
  (b.length==0&&r1.length==0?'<p class="note">令和8年度のスケジュールは3月末までです。次の年度の予定が出たら更新が必要です。</p>':'');
 }
 var pk,py,pm;
