@@ -7,10 +7,10 @@
 <meta name="claude:search" content="弟子屈町のごみ収集日を調べるページ。地区を選ぶと、燃やせるごみ・資源ごみ・燃やせないごみ・危険有害ごみ・スプレー缶類などの次の収集日が、明日や何日後といっしょに大きく出ます。選んだ地区は次回開いたときも自動で選ばれます。令和8年度の年間スケジュールをもとにした、オレンジ色のスマホ向け表示です。ごみカレンダーのようなものです。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&text=%E6%AC%A1%E3%81%AF%E3%81%84%E3%81%A4%EF%BC%9F&display=swap">
 <style>
-:root{--bg:#fd915e;--card:#fff;--ink:#111;--sub:#d9d9d9;--subink:#8a8a8a;--pink:#e0238f;--green:#00bf63;--blue:#1593cc;--lime:#c5f26b;--red:#f33;--yel:#fff04d;--ft:#3a1a0a;--hot:#e60012;--w:116px;
+:root{--bg:#fd915e;--card:#fff;--ink:#111;--sub:#d9d9d9;--subink:#8a8a8a;--pink:#e0238f;--green:#00bf63;--blue:#1593cc;--lime:#c5f26b;--red:#f33;--yel:#fff04d;--ft:#3a1a0a;--hot:#e60012;--flash:#ffb6dc;--w:116px;
 box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#7a3a1c;--card:#2b2b2b;--ink:#f4f4f4;--sub:#444;--subink:#aaa;--ft:#fff;--hot:#ff7a7a}}
-:root[data-theme="dark"]{--bg:#7a3a1c;--card:#2b2b2b;--ink:#f4f4f4;--sub:#444;--subink:#aaa;--ft:#fff;--hot:#ff7a7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#7a3a1c;--card:#2b2b2b;--ink:#f4f4f4;--sub:#444;--subink:#aaa;--ft:#fff;--hot:#ff7a7a;--flash:#8c2b66}}
+:root[data-theme="dark"]{--bg:#7a3a1c;--card:#2b2b2b;--ink:#f4f4f4;--sub:#444;--subink:#aaa;--ft:#fff;--hot:#ff7a7a;--flash:#8c2b66}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;display:flex;justify-content:center}
 main{width:100%;max-width:460px;min-height:100dvh;padding:10px 0 8px 12px;display:flex;flex-direction:column}#out{flex:1 0 auto;display:flex;flex-direction:column}
@@ -27,9 +27,9 @@ select{display:block;width:calc(100% - 12px);margin:10px 0 0;font-size:18px;font
 .tag .col{display:flex;flex-direction:column;align-items:center}
 .items{flex:1;padding:6px 6px;display:flex;flex-direction:column;gap:4px;justify-content:center;background:var(--blue);min-width:0}
 .items span{border-radius:10px;padding:3px 6px;font-size:15px;line-height:1.3;word-break:keep-all;font-weight:700;color:#111;background:var(--lime);align-self:flex-start}
-.items .y{background:var(--yel);font-size:15px;white-space:nowrap}.items .r{background:var(--red);color:#fff;font-size:15px;white-space:nowrap}
+.items .y{background:var(--yel);font-size:15px;white-space:nowrap}.items .r{background:var(--red);color:#fff;font-size:15px;white-space:nowrap}.items .y,.items .r,.items .hd{font-weight:900;-webkit-text-stroke:.6px currentColor}
 .dates{display:flex;flex:none}
-.row.b .dates{flex:1}.row.b .d:last-child{flex:none;width:var(--w);min-width:0}.row.r .dates{flex:none;width:var(--w)}
+.row.b .dates{flex:none}.row.b .d{flex:none;width:var(--w);min-width:0}.row.b .tag{flex:1;gap:16px;padding:6px 10px}.row.r .dates{flex:none;width:var(--w);flex-direction:column;background:var(--card)}.row.r .dates .d{flex:1}
 .d{flex:1;padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--card);color:var(--ink);min-width:84px}
 .d b{font-size:54px;line-height:1;font-weight:900}
 .d i{font-style:normal;font-weight:900;font-size:18px}
@@ -39,12 +39,15 @@ select{display:block;width:calc(100% - 12px);margin:10px 0 0;font-size:18px;font
 .d i.red{color:var(--hot)}.vt.plain{text-decoration:none;cursor:default}.d .nx{font-weight:900;font-size:17px}
 .d .mo{font-size:14px;font-weight:700}
 .r1,.r2{} .row.r .d{min-width:0}
-.vt{border:0;font-family:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;writing-mode:vertical-rl;font-weight:900;font-size:14px;padding:6px 8px 6px 0;display:flex;align-items:center;background:var(--card);color:var(--ink);text-orientation:upright;letter-spacing:1px}
+.vt{border:0;font-family:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;font-weight:900;font-size:12px;white-space:nowrap;padding:2px 4px 10px;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--ink);letter-spacing:0}
 .msg{padding:12px;font-weight:700}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}.ov.on{display:flex}.box{background:var(--card);color:var(--ink);border-radius:20px;width:100%;max-width:380px;padding:16px;max-height:80dvh;overflow:auto}.box h2{margin:0;font-size:17px}.box .nav{display:flex;align-items:center;justify-content:space-between;margin:12px 0;font-weight:900;font-size:19px}.box button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:10px;padding:6px 14px}.box button:disabled{opacity:.3}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:8px 10px;border-radius:10px;background:var(--sub);font-weight:700;font-size:17px}.chips .past{opacity:.45}.chips .nx2{background:var(--blue);color:#fff}.box .cl{width:100%;margin-top:14px}.box .nt{font-size:13px;margin:10px 0 0;color:var(--subink)}footer{margin-top:8px;padding-right:12px;color:var(--ft);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}footer img{width:20px;height:20px}footer span{margin-left:8px}.note{margin:16px 12px 0 2px;color:#fff;font-size:12px;line-height:1.6}
 @keyframes bl{0%,100%{opacity:1}50%{opacity:.15}}
 @-webkit-keyframes bl{0%,100%{opacity:1}50%{opacity:.15}}
-.d.td .wd,.d.td b,.d.td i{-webkit-animation:bl 2.4s ease-in-out infinite;animation:bl 2.4s ease-in-out infinite}
+@keyframes fl{0%,100%{background-color:var(--card)}50%{background-color:var(--flash)}}
+@-webkit-keyframes fl{0%,100%{background-color:var(--card)}50%{background-color:var(--flash)}}
+.row.b .d.td,.dates.td{-webkit-animation:fl 2.4s ease-in-out infinite;animation:fl 2.4s ease-in-out infinite}
+.dates.td .d,.dates.td .vt{background:transparent}
 .sw{position:relative;width:calc(100% - 12px);margin:10px 0 0}
 .sw select{width:100%;margin:0}
 .ph{display:none;position:absolute;left:15px;top:0;bottom:0;align-items:center;font-size:18px;font-weight:700;color:var(--ink);pointer-events:none}
@@ -82,14 +85,14 @@ function td(d){return Math.round((d-today())/864e5)==0?" td":""}
 function idle(){document.getElementById("sw").classList.toggle("idle",sel.value==="")}
 function none(c){return '<div class="d '+c+'"><div class="msg">予定なし</div></div>'}
 function cb(d,c){return d?'<div class="d '+c+td(d)+'"><span class="wd">'+W[d.getDay()]+'曜日</span>'+mo(d)+'<b>'+d.getDate()+'</b><i class="'+hot(d)+'">'+lab(d)+'</i></div>':none(c)}
-function cr(d){return d?'<div class="d'+td(d)+'">'+(td(d)?'':'<span class="nx">次回</span>')+mo(d)+'<b>'+d.getDate()+'</b><i class="'+hot(d)+'">'+lab(d)+'</i></div>':none("")}
+function cr(d){return d?'<div class="d">'+(td(d)?'':'<span class="nx">次回</span>')+mo(d)+'<b>'+d.getDate()+'</b><i class="'+hot(d)+'">'+lab(d)+'</i></div>':none("")}
 function render(){
  var v=sel.value;if(v===""){out.innerHTML="";return}
  var a=A[+v],b=nexts(a,"b"),r1=nexts(a,"r1"),r2=nexts(a,"r2"),wd=W[a[3]]+"曜日";
  out.innerHTML=
  '<div class="row b"><div class="tag pink"><span class="vt1">燃やせる</span><span class="pill">'+a[2]+'</span></div><div class="dates">'+cb(b[1],"n2")+cb(b[0],"")+'</div></div>'+
- '<div class="row r"><div class="tag blue"><div class="col"><span class="num">1</span></div></div><div class="items"><span>資源<br>缶／<wbr>ビン／<wbr>ペットボトル／<wbr>プラスチック／<wbr>新聞紙／<wbr>紙パック／<wbr>雑紙類／<wbr>衣類</span><span class="y">燃やせない</span><span class="r">危険／有害</span></div><div class="dates">'+cr(r1[0])+'<button class="vt" data-k="r1" aria-label="収集日の一覧">第3以外の'+wd+'</button></div></div>'+
- '<div class="row r"><div class="tag blue"><div class="col"><span class="num">2</span></div></div><div class="items"><span>資源<br>白発泡スチロール／<wbr>白トレー／<wbr>ダンボール</span><span class="r">スプレー缶類</span></div><div class="dates">'+cr(r2[0])+'<div class="vt plain">第3'+wd+'</div></div></div>'+
+ '<div class="row r"><div class="tag blue"><div class="col"><span class="num">1</span></div></div><div class="items"><span><b class="hd">資源</b><br>缶／<wbr>ビン／<wbr>ペットボトル／<wbr>プラスチック／<wbr>新聞紙／<wbr>紙パック／<wbr>雑紙類／<wbr>衣類</span><span class="y">燃やせない</span><span class="r">危険／有害</span></div><div class="dates'+td(r1[0])+'">'+cr(r1[0])+'<button class="vt" data-k="r1" aria-label="収集日の一覧">第3以外の'+wd+'</button></div></div>'+
+ '<div class="row r"><div class="tag blue"><div class="col"><span class="num">2</span></div></div><div class="items"><span><b class="hd">資源</b><br>白発泡スチロール／<wbr>白トレー／<wbr>ダンボール</span><span class="r">スプレー缶類</span></div><div class="dates'+td(r2[0])+'">'+cr(r2[0])+'<div class="vt plain">第3'+wd+'</div></div></div>'+
  (b.length==0&&r1.length==0?'<p class="note">令和8年度のスケジュールは3月末までです。次の年度の予定が出たら更新が必要です。</p>':'');
 }
 var pk,py,pm;
