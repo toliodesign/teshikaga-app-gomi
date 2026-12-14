@@ -56,11 +56,21 @@ select{display:block;width:calc(100% - 12px);margin:10px 0 0;font-size:18px;font
 .sw.idle select{color:transparent;-webkit-text-fill-color:transparent}
 .sw.idle select option{color:var(--ink);-webkit-text-fill-color:var(--ink)}
 @media (max-width:350px){:root{--w:92px}.row.b .tag{gap:8px;padding:6px 6px}.tag .vt1{font-size:21px}.tag .pill{font-size:16px}.vt{font-size:10.5px;padding:2px 2px 10px}}
+rt{font-size:.5em;font-weight:400;-webkit-text-stroke:0}
+.nj .bubble{font-family:inherit;font-size:min(16px,4.2vw);line-height:1.15;padding:0 4px}
+.nj .tag .vt1{writing-mode:horizontal-tb;font-size:17px;letter-spacing:0;text-align:center;line-height:1.15}
+.nj .tag .pill{writing-mode:horizontal-tb;padding:4px 8px;font-size:15px}
+.nj .row.b .tag{flex-direction:column;gap:8px;padding:6px}
+.nj .items .y,.nj .items .r{white-space:normal;font-size:clamp(14px,4.6vw,19px)}
+.nj .items .hd{font-size:clamp(14px,4.6vw,19px)}
+.nj .vt{white-space:normal;line-height:1.15;font-size:11px;text-align:center}
+.nj .d .wd{font-size:13px;padding:2px 6px}
 </style>
 </head>
 <body>
 <main>
 <div class="head"><h1>弟子屈町<br>ごみ収集</h1><div class="bubble">次は<br>いつ？</div><svg class="today" id="today" viewBox="0 0 113 110" role="img" aria-label=""><text x="0" y="11" font-size="14" textLength="113" lengthAdjust="spacing" stroke-width=".8">TODAY</text><text id="tdY" x="0" y="34" font-size="22" textLength="113" lengthAdjust="spacing" stroke-width="1">2026</text><text id="tdD" x="0" y="74" font-size="40" textLength="113" lengthAdjust="spacingAndGlyphs" stroke-width="2">12/10</text><text id="tdW" x="0" y="106" font-size="30" textLength="113" lengthAdjust="spacing" stroke-width="1.4">木曜日</text></svg></div>
+<div class="sw"><select id="lang" aria-label="Language"></select></div>
 <div class="sw" id="sw"><select id="area" aria-label="地区"><option value="">地区を選ぶ</option></select><span class="ph" aria-hidden="true">地区を選ぶ</span></div>
 <div id="out"></div>
 <a class="lk" href="https://www.town.teshikaga.hokkaido.jp/kurashi/soshikiichiran/kankyoseikatsuka/1/1/502.html" target="_blank" rel="noopener noreferrer"><svg class="fl" viewBox="0 0 15 18" aria-hidden="true"><rect x="0" y="0" width="2.6" height="18" rx=".6" fill="#fff"/><path d="M2.6 1h11.4l-3.4 4.4 3.4 4.4H2.6z" fill="#fff" fill-opacity=".92"/></svg><span class="tx">弟子屈町 ごみ・リサイクルのページ</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#fff"/><path d="M6.3 4.3 10 8l-3.7 3.7" fill="none" stroke="#557f71" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -69,8 +79,34 @@ select{display:block;width:calc(100% - 12px);margin:10px 0 0;font-size:18px;font
 <div class="ov" id="ov"><div class="box" id="box"></div></div>
 <script>
 var A=[],Y=null,CL={};
-var W="日月火水木金土",END=null;
+var END=null;
+var LK=["ja","yj","vi","id","ne","fil","ko","uz","en","my"];
+var LG={
+ja:{ln:"日本語",bb:"次は<br>いつ？",ph:"地区を選ぶ",bu:"燃やせる",rs:"資源",rl:"缶／ビン／ペットボトル／プラスチック／新聞紙／紙パック／雑紙類／衣類",nb:"燃やせない",hz:"危険／有害",r2:"白発泡スチロール／白トレー／ダンボール",sp:"スプレー缶類",t0:"今日",t1:"明日",tn:"{n}日後",nx:"次回",no:"予定なし",ex:"第3以外の{w}",t3:"第3{w}",am:"午前",pm:"午後",cl:"年末年始のため収集はお休みです。",cx:"閉じる",lk:"弟子屈町 ごみ・リサイクルのページ",lg:"青は次の収集日、うすい色は過ぎた日です。",n1:"令和8年度のスケジュールは3月末までです。次の年度の予定が出たら更新が必要です。",n2:"新年度のスケジュールは準備中です。下のボタンから、町のページをご確認ください。",n3:"{y}のスケジュールは、まだ始まっていません。",n4:"データを読み込めませんでした。時間をおいて、もう一度開いてください。"},
+yj:{ln:"やさしい日本語",bb:"次は<br>いつ？",ph:"ちくを えらぶ",bu:"<ruby>燃<rt>も</rt></ruby>やせる",rs:"<ruby>資源<rt>しげん</rt></ruby>",rl:"<ruby>缶<rt>かん</rt></ruby>／ビン／ペットボトル／プラスチック／<ruby>新聞紙<rt>しんぶんし</rt></ruby>／<ruby>紙<rt>かみ</rt></ruby>パック／<ruby>雑紙類<rt>ざつがみるい</rt></ruby>／<ruby>衣類<rt>いるい</rt></ruby>",nb:"<ruby>燃<rt>も</rt></ruby>やせない",hz:"<ruby>危険<rt>きけん</rt></ruby>／<ruby>有害<rt>ゆうがい</rt></ruby>",r2:"<ruby>白<rt>しろ</rt></ruby><ruby>発泡<rt>はっぽう</rt></ruby>スチロール／<ruby>白<rt>しろ</rt></ruby>トレー／ダンボール",sp:"スプレー<ruby>缶類<rt>かんるい</rt></ruby>",t0:"きょう",t1:"あした",tn:"あと{n}にち",nx:"つぎ",no:"なし",ex:"だい3いがいの{w}",t3:"だい3の{w}",am:"<ruby>午前<rt>ごぜん</rt></ruby>",pm:"<ruby>午後<rt>ごご</rt></ruby>",cl:"あつめません（ねんまつねんし）",cx:"とじる",lk:"弟子屈町 ごみ・リサイクルのページ",lg:"青は つぎの ひ、うすい いろは すぎた ひ です。",n1:"令和8年度のスケジュールは3月末までです。次の年度の予定が出たら更新が必要です。",n2:"新年度のスケジュールは準備中です。下のボタンから、町のページをご確認ください。",n3:"{y}のスケジュールは、まだ始まっていません。",n4:"データを読み込めませんでした。時間をおいて、もう一度開いてください。"},
+vi:{ln:"Tiếng Việt",bb:"Lần tới<br>là khi nào?",ph:"Chọn khu vực",bu:"Rác đốt được",rs:"Rác tái chế",rl:"Lon／Chai lọ／Chai nhựa PET／Nhựa／Báo／Hộp giấy／Giấy loại khác／Quần áo",nb:"Rác không đốt được",hz:"Rác nguy hại",r2:"Xốp trắng／Khay trắng／Bìa carton",sp:"Bình xịt",t0:"Hôm nay",t1:"Ngày mai",tn:"{n} ngày nữa",nx:"Lần sau",no:"Không có",ex:"{w} (trừ tuần thứ 3)",t3:"{w} tuần thứ 3",am:"Sáng",pm:"Chiều",cl:"Nghỉ thu gom (Tết dương lịch)",cx:"Đóng",lk:"Trang rác & tái chế của thị trấn"},
+id:{ln:"Bahasa Indonesia",bb:"Kapan<br>berikutnya?",ph:"Pilih wilayah",bu:"Sampah bakar",rs:"Sampah daur ulang",rl:"Kaleng／Botol／Botol PET／Plastik／Koran／Kemasan karton／Kertas lain／Pakaian",nb:"Sampah tak terbakar",hz:"Sampah berbahaya",r2:"Styrofoam putih／Nampan putih／Kardus",sp:"Kaleng semprot",t0:"Hari ini",t1:"Besok",tn:"{n} hari lagi",nx:"Berikut",no:"Tidak ada",ex:"{w}, kecuali ke-3",t3:"{w} ke-3",am:"Pagi",pm:"Sore",cl:"Tidak ada pengangkutan (libur Tahun Baru)",cx:"Tutup",lk:"Halaman sampah & daur ulang kota"},
+ne:{ln:"नेपाली",bb:"अर्को<br>कहिले?",ph:"क्षेत्र छान्नुहोस्",bu:"जलाउन मिल्ने फोहोर",rs:"पुनः प्रयोग हुने सामग्री",rl:"क्यान／बोतल／पेट बोतल／प्लास्टिक／पत्रिका／दूधको कार्टुन／अन्य कागज／लुगा",nb:"जलाउन नमिल्ने फोहोर",hz:"खतरनाक फोहोर",r2:"सेतो फोम／सेतो ट्रे／कार्डबोर्ड",sp:"स्प्रे क्यान",t0:"आज",t1:"भोलि",tn:"{n} दिनपछि",nx:"अर्को",no:"छैन",ex:"{w} (तेस्रो बाहेक)",t3:"तेस्रो {w}",am:"बिहान",pm:"दिउँसो",cl:"फोहोर संकलन छैन (नयाँ वर्षको बिदा)",cx:"बन्द गर्नुहोस्",lk:"नगरको फोहोर र पुनःचक्रण पृष्ठ"},
+fil:{ln:"Filipino",bb:"Kailan<br>ang susunod?",ph:"Pumili ng lugar",bu:"Basurang nasusunog",rs:"Nare-recycle",rl:"Lata／Bote／PET bottle／Plastik／Diyaryo／Karton ng gatas／Ibang papel／Damit",nb:"Basurang hindi nasusunog",hz:"Mapanganib na basura",r2:"Puting foam／Puting tray／Karton",sp:"Spray can",t0:"Ngayon",t1:"Bukas",tn:"{n} araw pa",nx:"Susunod",no:"Wala",ex:"{w} maliban sa ika-3",t3:"Ika-3 {w}",am:"Umaga",pm:"Hapon",cl:"Walang koleksyon (bakasyon ng Bagong Taon)",cx:"Isara",lk:"Pahina ng basura at recycling ng bayan"},
+ko:{ln:"한국어",bb:"다음은<br>언제?",ph:"지역 선택",bu:"타는 쓰레기",rs:"재활용",rl:"캔／병／페트병／플라스틱／신문지／종이팩／잡종이／의류",nb:"타지 않는 쓰레기",hz:"위험／유해",r2:"흰색 스티로폼／흰색 트레이／골판지",sp:"스프레이 캔",t0:"오늘",t1:"내일",tn:"{n}일 후",nx:"다음",no:"없음",ex:"{w} (셋째 제외)",t3:"셋째 {w}",am:"오전",pm:"오후",cl:"수거 없음 (연말연시 휴무)",cx:"닫기",lk:"마을 쓰레기·재활용 페이지"},
+uz:{ln:"Oʻzbekcha",bb:"Keyingisi<br>qachon?",ph:"Hududni tanlang",bu:"Yoqiladigan chiqindi",rs:"Qayta ishlanadigan",rl:"Banka／Shisha／PET shisha／Plastik／Gazeta／Karton paket／Boshqa qogʻoz／Kiyim",nb:"Yoqilmaydigan chiqindi",hz:"Xavfli chiqindi",r2:"Oq penoplast／Oq laganchalar／Karton",sp:"Aerozol ballon",t0:"Bugun",t1:"Ertaga",tn:"{n} kundan keyin",nx:"Keyingi",no:"Yoʻq",ex:"{w} (3-haftadan tashqari)",t3:"3-hafta {w}",am:"Ertalab",pm:"Tushdan keyin",cl:"Chiqindi olinmaydi (Yangi yil dam olish kunlari)",cx:"Yopish",lk:"Shaharcha chiqindi va qayta ishlash sahifasi"},
+en:{ln:"English",bb:"When<br>is next?",ph:"Choose your area",bu:"Burnable",rs:"Recyclables",rl:"Cans／Bottles／PET bottles／Plastic／Newspaper／Cartons／Misc. paper／Clothes",nb:"Non-burnable",hz:"Hazardous",r2:"White foam／White trays／Cardboard",sp:"Spray cans",t0:"Today",t1:"Tomorrow",tn:"In {n} days",nx:"Next",no:"None",ex:"Every {w} except 3rd",t3:"3rd {w}",am:"Morning",pm:"Afternoon",cl:"No collection (New Year holiday)",cx:"Close",lk:"Town waste & recycling page",lg:"Blue = next collection, faded = past.",n1:"The FY2026 (Reiwa 8) schedule ends in March. It needs updating when the next schedule is published.",n2:"The new fiscal year's schedule is being prepared. Please check the town's page with the link below.",n3:"The {y} schedule has not started yet.",n4:"Could not load the data. Please try again later."},
+my:{ln:"မြန်မာ",bb:"နောက်တစ်ခါ<br>ဘယ်တော့လဲ?",ph:"ဧရိယာရွေးပါ",bu:"မီးရှို့နိုင်သောအမှိုက်",rs:"ပြန်လည်အသုံးပြုနိုင်သောအမှိုက်",rl:"သံဘူး／ပုလင်း／PET ပုလင်း／ပလပ်စတစ်／သတင်းစာ／ကတ်ထူဘူး／အခြားစက္ကူ／အဝတ်အစား",nb:"မီးမရှို့နိုင်သောအမှိုက်",hz:"အန္တရာယ်ရှိသောအမှိုက်",r2:"အဖြူရောင်ဖိုမ်／အဖြူရောင်ဗန်း／ကတ်ထူ",sp:"ဖျန်းဆေးဘူး",t0:"ဒီနေ့",t1:"မနက်ဖြန်",tn:"{n} ရက်အကြာ",nx:"နောက်",no:"မရှိ",ex:"{w} (တတိယအပတ်မှလွဲ၍)",t3:"တတိယအပတ် {w}",am:"မနက်",pm:"နေ့လည်",cl:"အမှိုက်မသိမ်းပါ (နှစ်သစ်ကူးပိတ်ရက်)",cx:"ပိတ်မည်",lk:"မြို့နယ်အမှိုက်နှင့် ပြန်လည်အသုံးပြုရေးစာမျက်နှာ"}
+};
+var L=(function(){var s=null;try{s=localStorage.getItem("gomiLang")}catch(e){}
+ if(LK.indexOf(s)<0){s="ja";var n=(navigator.language||"ja").toLowerCase().split("-")[0];if(n=="tl")n="fil";if(LK.indexOf(n)>=0)s=n}return s})();
+var LC=L=="yj"?"ja":L;
+var T=Object.assign({},LG.en,LG[L]);
+function fm(d,o){try{return d.toLocaleDateString(LC,o)}catch(e){return d.toLocaleDateString("en",o)}}
+function wk(i){return L=="yj"?"にちようび,げつようび,かようび,すいようび,もくようび,きんようび,どようび".split(",")[i]:fm(new Date(2026,0,4+i),{weekday:"long"})}
+function wn(d){return wk(d.getDay())}
+function pl(v){return v=="午前"?T.am:v=="午後"?T.pm:v}
+function wb(s){return s.replace(/／/g,"／<wbr>")}
 var sel=document.getElementById("area"),out=document.getElementById("out");
+(function(){var g=document.getElementById("lang");LK.forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=LG[k].ln;g.appendChild(o)});g.value=L;
+ g.addEventListener("change",function(){try{localStorage.setItem("gomiLang",g.value)}catch(e){}location.reload()});
+ document.documentElement.lang=LC;if(LC!="ja")document.documentElement.className+=" nj";
+ document.querySelector(".bubble").innerHTML=T.bb;document.querySelector("#area option").textContent=T.ph;document.querySelector(".ph").textContent=T.ph;document.querySelector(".lk .tx").textContent=T.lk})();
 function fill(){A.forEach(function(a,i){var o=document.createElement("option");o.value=i;o.textContent=a[0];sel.appendChild(o)})}
 function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
 function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
@@ -81,36 +117,37 @@ function nexts(a,kind){var r=[],d=today();
   if(kind=="b")ok=a[1].indexOf(w)>=0;else if(kind=="r1")ok=w==a[3]&&!t3;else ok=w==a[3]&&t3;
   if(ok)r.push(d)}
  return r}
-function lab(d){var n=Math.round((d-today())/864e5);return n==0?"今日":n==1?"明日":n+"日後"}
+function lab(d){var n=Math.round((d-today())/864e5);return n==0?T.t0:n==1?T.t1:T.tn.replace("{n}",n)}
 function hot(d){return Math.round((d-today())/864e5)<=1?"red":""}
-function mo(d){return d.getMonth()!=today().getMonth()?'<span class="mo">'+(d.getMonth()+1)+'月</span>':''}
+function mo(d){return d.getMonth()!=today().getMonth()?'<span class="mo">'+fm(d,{month:"short"})+'</span>':''}
 function td(d){return Math.round((d-today())/864e5)==0?" td":""}
 function idle(){document.getElementById("sw").classList.toggle("idle",sel.value==="")}
 function p2(n){return("0"+n).slice(-2)}
-function setDate(){var t=today(),y=t.getFullYear(),m=t.getMonth()+1,d=t.getDate(),w=W[t.getDay()];
- document.getElementById("tdY").textContent=y;document.getElementById("tdD").textContent=p2(m)+"/"+p2(d);document.getElementById("tdW").textContent=w+"曜日";
- document.getElementById("today").setAttribute("aria-label","今日は"+y+"年"+m+"月"+d+"日（"+w+"曜日）")}
-function none(c){return '<div class="d '+c+'"><div class="msg">予定なし</div></div>'}
-function cb(d,c){return d?'<div class="d '+c+td(d)+'"><span class="wd">'+W[d.getDay()]+'曜日</span>'+mo(d)+'<b>'+d.getDate()+'</b><i class="'+hot(d)+'">'+lab(d)+'</i></div>':none(c)}
-function cr(d){return d?'<div class="d">'+(td(d)?'':'<span class="nx">次回</span>')+mo(d)+'<b>'+d.getDate()+'</b><i class="'+hot(d)+'">'+lab(d)+'</i></div>':none("")}
+function setDate(){var t=today(),y=t.getFullYear(),m=t.getMonth()+1,d=t.getDate(),e=document.getElementById("tdW");
+ document.getElementById("tdY").textContent=y;document.getElementById("tdD").textContent=p2(m)+"/"+p2(d);e.removeAttribute("textLength");e.textContent=wn(t);
+ try{if(e.getComputedTextLength()>113){e.setAttribute("textLength",113);e.setAttribute("lengthAdjust","spacingAndGlyphs")}}catch(x){}
+ document.getElementById("today").setAttribute("aria-label",fm(t,{dateStyle:"full"}))}
+function none(c){return '<div class="d '+c+'"><div class="msg">'+T.no+'</div></div>'}
+function cb(d,c){return d?'<div class="d '+c+td(d)+'"><span class="wd">'+wn(d)+'</span>'+mo(d)+'<b>'+d.getDate()+'</b><i class="'+hot(d)+'">'+lab(d)+'</i></div>':none(c)}
+function cr(d){return d?'<div class="d">'+(td(d)?'':'<span class="nx">'+T.nx+'</span>')+mo(d)+'<b>'+d.getDate()+'</b><i class="'+hot(d)+'">'+lab(d)+'</i></div>':none("")}
 function render(){
  var v=sel.value;if(v===""){out.innerHTML="";return}
- var a=A[+v],b=nexts(a,"b"),r1=nexts(a,"r1"),r2=nexts(a,"r2"),wd=W[a[3]]+"曜日";
+ var a=A[+v],b=nexts(a,"b"),r1=nexts(a,"r1"),r2=nexts(a,"r2"),wd=wk(a[3]);
  out.innerHTML=
- '<div class="row b"><div class="tag pink"><span class="vt1">燃やせる</span><span class="pill">'+a[2]+'</span></div><div class="dates">'+cb(b[1],"n2")+cb(b[0],"")+'</div></div>'+
- '<div class="row r"><div class="tag blue"><div class="col"><span class="num">1</span></div></div><div class="items"><span><b class="hd">資源</b><br>缶／<wbr>ビン／<wbr>ペットボトル／<wbr>プラスチック／<wbr>新聞紙／<wbr>紙パック／<wbr>雑紙類／<wbr>衣類</span><span class="y">燃やせない</span><span class="r">危険／有害</span></div><div class="dates'+td(r1[0])+'">'+cr(r1[0])+'<button class="vt" data-k="r1" aria-label="収集日の一覧">第3以外の'+wd+'</button></div></div>'+
- '<div class="row r"><div class="tag blue"><div class="col"><span class="num">2</span></div></div><div class="items"><span><b class="hd">資源</b><br>白発泡スチロール／<wbr>白トレー／<wbr>ダンボール</span><span class="r">スプレー缶類</span></div><div class="dates'+td(r2[0])+'">'+cr(r2[0])+'<div class="vt plain">第3'+wd+'</div></div></div>'+
- (b.length==0&&r1.length==0?'<p class="note">令和8年度のスケジュールは3月末までです。次の年度の予定が出たら更新が必要です。</p>':'');
+ '<div class="row b"><div class="tag pink"><span class="vt1">'+T.bu+'</span><span class="pill">'+pl(a[2])+'</span></div><div class="dates">'+cb(b[1],"n2")+cb(b[0],"")+'</div></div>'+
+ '<div class="row r"><div class="tag blue"><div class="col"><span class="num">1</span></div></div><div class="items"><span><b class="hd">'+T.rs+'</b><br>'+wb(T.rl)+'</span><span class="y">'+T.nb+'</span><span class="r">'+T.hz+'</span></div><div class="dates'+td(r1[0])+'">'+cr(r1[0])+'<button class="vt" data-k="r1" aria-label="収集日の一覧">'+T.ex.replace("{w}",wd)+'</button></div></div>'+
+ '<div class="row r"><div class="tag blue"><div class="col"><span class="num">2</span></div></div><div class="items"><span><b class="hd">'+T.rs+'</b><br>'+wb(T.r2)+'</span><span class="r">'+T.sp+'</span></div><div class="dates'+td(r2[0])+'">'+cr(r2[0])+'<div class="vt plain">'+T.t3.replace("{w}",wd)+'</div></div></div>'+
+ (b.length==0&&r1.length==0?'<p class="note">'+T.n1+'</p>':'');
 }
 var pk,py,pm;
 function pop(){
  var a=A[+sel.value],ds=[],cl=[],t0=today(),n=nexts(a,pk)[0],last=new Date(py,pm,0).getDate();
  for(var d=1;d<=last;d++){var x=new Date(py,pm-1,d);if(x.getDay()!=a[3])continue;var t3=Math.ceil(d/7)==3;if(pk=="r1"?t3:!t3)continue;
-  if(closed(x))cl.push(pm+"月"+d+"日（"+W[x.getDay()]+"）");else ds.push(x)}
+  if(closed(x))cl.push(fm(x,{month:"long",day:"numeric",weekday:"short"}));else ds.push(x)}
  var sp=Y.start.split("-"),ep=Y.end.split("-"),first=py*12+pm<=(+sp[0])*12+(+sp[1]),lastm=py*12+pm>=(+ep[0])*12+(+ep[1]);
- document.getElementById("box").innerHTML='<h2>'+(pk=="r1"?"第3以外の":"第3")+W[a[3]]+'曜日の収集日</h2><div class="nav"><button id="pv"'+(first?" disabled":"")+'>◀</button><span>'+py+'年'+pm+'月</span><button id="nx"'+(lastm?" disabled":"")+'>▶</button></div><div class="chips">'+
-  (ds.length?ds.map(function(x){var c=x<t0?"past":(n&&+x==+n?"nx2":"");return '<span class="'+c+'">'+x.getDate()+'日（'+W[x.getDay()]+'）</span>'}).join(""):'<span>この月はありません</span>')+'</div>'+
-  (cl.length?'<p class="nt">'+cl.join("、")+'は年末年始のため収集はお休みです。</p>':'')+'<p class="nt">青は次の収集日、うすい色は過ぎた日です。</p><button class="cl" id="cl">閉じる</button>';
+ document.getElementById("box").innerHTML='<h2>'+(pk=="r1"?T.ex:T.t3).replace("{w}",wk(a[3]))+'</h2><div class="nav"><button id="pv"'+(first?" disabled":"")+'>◀</button><span>'+fm(new Date(py,pm-1,1),{year:"numeric",month:"long"})+'</span><button id="nx"'+(lastm?" disabled":"")+'>▶</button></div><div class="chips">'+
+  (ds.length?ds.map(function(x){var c=x<t0?"past":(n&&+x==+n?"nx2":"");return '<span class="'+c+'">'+fm(x,{day:"numeric",weekday:"short"})+'</span>'}).join(""):'<span>'+T.no+'</span>')+'</div>'+
+  (cl.length?'<p class="nt">'+cl.join(", ")+' – '+T.cl+'</p>':'')+(LG[L].lg?'<p class="nt">'+LG[L].lg+'</p>':'')+'<button class="cl" id="cl">'+T.cx+'</button>';
  document.getElementById("ov").className="ov on";
  document.getElementById("pv").onclick=function(){pm--;if(pm<1){pm=12;py--}pop()};
  document.getElementById("nx").onclick=function(){pm++;if(pm>12){pm=1;py++}pop()};
@@ -127,11 +164,11 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden){set
 fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(D){
  document.getElementById("upd").textContent=D.built;
  var t=ymd(today());Y=D.years.filter(function(y){return y.start<=t&&t<=y.end})[0];
- if(!Y){sel.disabled=true;var l=D.years[D.years.length-1];out.innerHTML='<p class="note">'+(t>l.end?'新年度のスケジュールは準備中です。右上のボタンから、町のページをご確認ください。':l.name+'のスケジュールは、まだ始まっていません。')+'</p>';return}
+ if(!Y){sel.disabled=true;var l=D.years[D.years.length-1];out.innerHTML='<p class="note">'+(t>l.end?T.n2:T.n3.replace("{y}",l.name))+'</p>';return}
  A=Y.areas;Y.closed.forEach(function(c){CL[c]=1});var p=Y.end.split("-");END=new Date(+p[0],+p[1]-1,+p[2]);
  fill();idle();var s=null;try{s=localStorage.getItem("gomiArea")}catch(e){}
  for(var i=0;i<A.length;i++)if(A[i][0]===s){sel.value=i;render();idle();break}
-}).catch(function(){out.innerHTML='<p class="note">データを読み込めませんでした。時間をおいて、もう一度開いてください。</p>'});
+}).catch(function(){out.innerHTML='<p class="note">'+T.n4+'</p>'});
 </script>
 </body>
 </html>
